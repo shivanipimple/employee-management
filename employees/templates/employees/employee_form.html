@@ -1,23 +1,231 @@
+```html
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Employee Form</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form | Employee Management</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f6fc;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 15px;
+            color: #1e293b;
+        }
+
+        .form-container {
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
+        }
+
+        .form-header {
+            background: linear-gradient(135deg, #4338ca, #6366f1);
+            padding: 35px;
+            color: white;
+        }
+
+        .form-header .icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.18);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .form-header h1 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .form-header p {
+            font-size: 14px;
+            color: #e0e7ff;
+        }
+
+        .form-body {
+            padding: 35px;
+        }
+
+        form p {
+            margin-bottom: 20px;
+        }
+
+        form label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        form input,
+        form select,
+        form textarea {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #dbe2ef;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 14px;
+            color: #334155;
+            background: #f8fafc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        form input:focus,
+        form select:focus,
+        form textarea:focus {
+            border-color: #6366f1;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+        }
+
+        form textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        form ul {
+            margin: 8px 0 0 20px;
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .helptext {
+            display: block;
+            margin-top: 7px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .errorlist {
+            list-style: none;
+            margin: 0 0 8px 0;
+            color: #dc2626;
+            font-size: 12px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 14px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-save {
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background: #3730a3;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 18px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-back {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-back:hover {
+            background: #e2e8f0;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .form-header,
+            .form-body {
+                padding: 25px 20px;
+            }
+
+            .form-header h1 {
+                font-size: 23px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
+
 <body>
 
-    <h1>Employee Form</h1>
+    <div class="form-container">
 
-    <form method="POST">
-        {% csrf_token %}
+        <div class="form-header">
+            <div class="icon">👤</div>
+            <h1>Employee Information</h1>
+            <p>Add or update employee details in your organization.</p>
+        </div>
 
-        {{ form.as_p }}
+        <div class="form-body">
 
-        <button type="submit">Save Employee</button>
-    </form>
+            <form method="POST">
+                {% csrf_token %}
 
-    <br>
+                {{ form.as_p }}
 
-    <a href="{% url 'employee_list' %}">Back to Employee List</a>
+                <div class="button-group">
+                    <button type="submit" class="btn btn-save">
+                        Save Employee →
+                    </button>
+
+                    <a href="{% url 'employee_list' %}" class="btn btn-back">
+                        ← Back to Employees
+                    </a>
+                </div>
+            </form>
+
+            <div class="footer-text">
+                Employee Management System · Secure Employee Records
+            </div>
+
+        </div>
+    </div>
 
 </body>
 </html>
+```
